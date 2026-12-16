@@ -1,75 +1,93 @@
-# React + TypeScript + Vite
+# 🎬 CineFind – Discover Movies Your Way
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**CineFind** is a cinematic movie discovery web application that helps users search, explore, and save their favourite movies and series in one place.
 
-Currently, two official plugins are available:
+## 🌐 Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Try CineFind here:** https://cinefind-sable.vercel.app
 
-## React Compiler
+**GitHub Repository:** https://github.com/Tejasva26/cinefind
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## ✨ Features
 
-## Expanding the ESLint configuration
+- **Movie Search:** Search for movies and series by title.
+- **Movie Discovery:** Explore movie posters and available movie information.
+- **Movie Details:** View information about search results.
+- **User Authentication:** Create an account and log in using Firebase Authentication.
+- **Personalized Favourites:** Save favourite movies to your account.
+- **Remove Favourites:** Add or remove movies from your personal favourites list.
+- **Cloud Synchronization:** Favourite movies are stored in Firestore and associated with the logged-in user.
+- **Cinematic Interface:** Enjoy a dark-themed interface with floating movie titles and interactive movie cards.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## ⚙️ How CineFind Works
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+1. Open the live application using the link above.
+2. Enter a movie or series name in the search bar.
+3. Browse the matching search results and movie posters.
+4. Select a movie to explore its available information.
+5. Create an account or log in to use the favourites functionality.
+6. Add movies to your favourites using the heart icon.
+7. Visit the Favourites section to view your saved movies.
+8. Remove a movie from your favourites whenever you want.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 🛠️ Technologies Used
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- React
+- TypeScript
+- Vite
+- CSS
+- OMDb API
+- Firebase Authentication
+- Cloud Firestore
+- Vercel
+- Git and GitHub
 
+## 🔐 Environment Variables
+
+Create a `.env.local` file in the project root and configure the required variables using the placeholders in `.env.example`.
+
+Keep your actual API keys and private credentials out of GitHub.
+
+## 🚀 Run Locally
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Tejasva26/cinefind.git
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Navigate to the project folder:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+cd cinefind
 ```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Configure the environment variables in `.env.local`, then start the development server:
+
+```bash
+npm run dev
+```
+
+For the OMDb serverless API function, use Vercel's local development environment:
+
+```bash
+vercel dev
+```
+
+## 👩‍💻 Developer
+
+**Tejasva Jain**
+
+B.Tech – Computer Science and Engineering
+
+GitHub: https://github.com/Tejasva26
+
+---
+
+*Built as an independent project with AI-assisted development, followed by manual review, corrections, and improvements.*
