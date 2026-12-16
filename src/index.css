@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme {
+  /* Slow, steady "traffic" lanes for the background titles (transform only).
+     Each title starts fully off-screen on one side and ends fully off-screen on the other,
+     so the loop restarts out of sight with no visible jump. */
+  --animate-drift-ltr: drift-ltr 110s linear infinite;
+  --animate-drift-rtl: drift-rtl 110s linear infinite;
+
+  @keyframes drift-ltr { from { transform: translateX(-100%); } to { transform: translateX(100vw); } }
+  @keyframes drift-rtl { from { transform: translateX(100vw); } to { transform: translateX(-100%); } }
+}
