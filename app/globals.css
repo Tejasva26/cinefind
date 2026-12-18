@@ -1,0 +1,25 @@
+﻿
+@import "tailwindcss";
+
+@theme {
+  --animate-drift-ltr: drift-ltr 110s linear infinite;
+  --animate-drift-rtl: drift-rtl 110s linear infinite;
+
+  @keyframes drift-ltr {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100vw);
+    }
+  }
+
+  @keyframes drift-rtl {
+    from {
+      transform: translateX(100vw);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+}

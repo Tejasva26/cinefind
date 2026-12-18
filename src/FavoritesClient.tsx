@@ -1,0 +1,68 @@
+
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import { useAuth } from "./viewmodels/useAuth";
+import { useFavorites } from "./viewmodels/useFavorites";
+import AuthForm from "./views/components/AuthForm";
+import FloatingTitles from "./views/components/FloatingTitles";
+import Header from "./views/components/Header";
+import FavoritesPage from "./views/FavoritesPage";
+
+export default function FavoritesClient() {
+  const user = useAuth();
+  const [prompt, setPrompt] = useState(false);
+
+  const favorites = useFavorites(
+    user,
+    useCallback(() => setPrompt(true), [])
+  );
+
+  useEffect(() => {
+    if (user) setPrompt(false);
+  }, [user]);
+
+  return (
+    <div className="min-h-screen overflow-x-clip bg-zinc-950 text-stone-200">
+      <FloatingTitles />
+      <Header user={user} />
+
+      <main className="relative z-10">
+        {favorites.error && (
+          <p
+            role="alert"
+            className="fixed inset-x-4 bottom-4 z-30 mx-auto max-w-md rounded-xl bg-rose-950 p-3 text-center text-sm"
+          >
+            {favorites.error}
+          </p>
+        )}
+
+        <FavoritesPage
+          favorites={favorites}
+          loggedIn={!!user}
+        />
+      </main>
+
+      {prompt && !user && (
+        <dialog
+          open
+          onClose={() => setPrompt(false)}
+          aria-label="Log in to save favorites"
+          className="m-auto w-[min(24rem,92vw)] rounded-2xl border border-white/10 bg-zinc-900 p-6 text-stone-200 backdrop:bg-black/70"
+        >
+          <p className="mb-4 text-sm text-stone-400">
+            Log in or sign up to save favorites.
+          </p>
+          <AuthForm />
+          <button
+            type="button"
+            onClick={() => setPrompt(false)}
+            className="mt-3 w-full text-sm text-stone-400 hover:text-stone-50"
+          >
+            Close
+          </button>
+        </dialog>
+      )}
+    </div>
+  );
+}

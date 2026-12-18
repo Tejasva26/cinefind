@@ -1,11 +1,11 @@
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 import type { Favorites } from '../viewmodels/useFavorites'
 import MovieCard from './components/MovieCard'
 import StatusMessage from './components/StatusMessage'
 
 export default function FavoritesPage({ favorites, loggedIn }: { favorites: Favorites; loggedIn: boolean }) {
   const { movies, loading, loadFailed } = favorites
-  const link = (to: string, text: string) => <Link to={to} className="font-semibold text-amber-300 hover:underline">{text}</Link>
+  const link = (to: string, text: string) => <Link href={to} className="font-semibold text-amber-300 hover:underline">{text}</Link>
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
