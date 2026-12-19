@@ -14,9 +14,17 @@ interface HomePageProps {
 
 export default function HomePage({ home, favorites }: HomePageProps) {
   const {
-    query, setQuery, searchTerm, movies, status, error,
-    handleSearch, retry,
-  } = home
+  query,
+  setQuery,
+  searchTerm,
+  movies,
+  status,
+  error,
+  handleSearch,
+  retry,
+  suggestions,
+  selectSuggestion,
+} = home
 
   return (
     <>
@@ -27,7 +35,13 @@ export default function HomePage({ home, favorites }: HomePageProps) {
           <p className="mx-auto mb-10 mt-5 max-w-xl text-base text-stone-400 sm:text-lg">
             Search thousands of movies and series, save the ones you love, and build a watchlist that is always ready for movie night.
           </p>
-          <SearchBar value={query} onChange={setQuery} onSubmit={handleSearch} />
+         <SearchBar
+  value={query}
+  onChange={setQuery}
+  onSubmit={handleSearch}
+  suggestions={suggestions}
+  onSelectSuggestion={selectSuggestion}
+/>
         </section>
 
         <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6" aria-labelledby="explore-heading" aria-busy={status === 'loading'}>
