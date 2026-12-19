@@ -4,7 +4,22 @@ import type { FormEvent } from 'react'
 import { OmdbError, searchMovies } from '../services/omdb'
 import type { Movie } from '../types/movie'
 
-const DEFAULT_TERM = 'Batman'
+const DEFAULT_TERMS = [
+  'Inception',
+  'Interstellar',
+  'Avatar',
+  'Gladiator',
+  'Titanic',
+  'Joker',
+  'Avengers',
+  'Harry Potter',
+  'Jurassic Park',
+  'The Matrix',
+  'Deadpool',
+  'Spider-Man',
+]
+
+const DEFAULT_TERM = 'Inception'
 const SEARCH_DELAY = 400
 
 export type SearchStatus = 'loading' | 'error' | 'empty' | 'success'
@@ -22,11 +37,22 @@ interface Outcome {
 
 export function useHomeViewModel() {
   const [query, setQuery] = useState('')
+  const [defaultTerm, setDefaultTerm] = useState(DEFAULT_TERM)
+
   const [search, setSearch] = useState<Search>({
     id: 0,
     term: DEFAULT_TERM,
   })
+
   const [outcome, setOutcome] = useState<Outcome | null>(null)
+
+  // Select a random default movie after the component mounts.
+  useEffect(() => {
+    const randomTerm =
+      DEFAULT_TERMS[Math.floor(Math.random() * DEFAULT_TERMS.length)]
+
+    setDefaultTerm(randomTerm)
+  }, [])
 
   // Automatically search whenever the user types at least 3 characters.
   useEffect(() => {
@@ -34,9 +60,9 @@ export function useHomeViewModel() {
 
     if (!term) {
       setSearch((prev) =>
-        prev.term === DEFAULT_TERM
+        prev.term === defaultTerm
           ? prev
-          : { id: prev.id + 1, term: DEFAULT_TERM },
+          : { id: prev.id + 1, term: defaultTerm },
       )
       return
     }
@@ -48,7 +74,7 @@ export function useHomeViewModel() {
     }, SEARCH_DELAY)
 
     return () => clearTimeout(timeout)
-  }, [query])
+  }, [query, defaultTerm])
 
   // Fetch results for the latest search.
   useEffect(() => {
